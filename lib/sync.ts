@@ -355,6 +355,7 @@ export async function fetchTripsFromSupabase(): Promise<Trip[] | null> {
         prNumber: t.pr_number,
         prCreatedAt: t.pr_created_at,
         prCreatedBy: t.pr_created_by,
+        createdAt: t.created_at,
         passengers,
       }
     })

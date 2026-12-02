@@ -27,7 +27,7 @@ import {
   X,
 } from 'lucide-react'
 import type { Account } from '@/lib/accounts'
-import { useStore, type Trip, type OvertimeRequest, fmtDate, fmtTime, STATUS_LABEL } from '@/lib/store'
+import { useStore, type Trip, type OvertimeRequest, fmtDate, fmtDateTime, fmtTime, STATUS_LABEL } from '@/lib/store'
 import { Card, PageHeader, Pill, btnPrimary, btnGhost, tripTone, useToast } from '../ui-bits'
 import { ModalPortal } from '../modal-portal'
 
@@ -531,6 +531,11 @@ export function ApproverInbox({ user }: { user: Account }) {
                         <div>
                           <strong>Jadwal:</strong> {fmtDate(trip.date)} · Jam {trip.estDeparture} {trip.estReturn ? `– ${trip.estReturn}` : ''} WIB
                         </div>
+                        {trip.createdAt && (
+                          <div>
+                            <strong>Dikirim:</strong> {fmtDateTime(trip.createdAt)}
+                          </div>
+                        )}
                         {trip.plate && (
                           <div>
                             <strong>Alokasi Armada:</strong> {trip.plate} · Driver: {assignedDriver?.name || 'Belum diatur'}

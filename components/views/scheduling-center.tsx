@@ -35,7 +35,7 @@ import {
   type Account,
   type Golongan,
 } from '@/lib/accounts'
-import { useStore, type Trip, type Driver, type Vehicle, type Passenger, type Category, fmtDate, fmtTime, driverState, vehicleState, ymd, calculateEstimatedFuel } from '@/lib/store'
+import { useStore, type Trip, type Driver, type Vehicle, type Passenger, type Category, fmtDate, fmtDateTime, fmtTime, driverState, vehicleState, ymd, calculateEstimatedFuel } from '@/lib/store'
 import { Card, PageHeader, Pill, btnGhost, btnPrimary, inputCls, useToast } from '../ui-bits'
 import { VehicleTimelineScheduler, type TimelineSelection } from '../vehicle-timeline-scheduler'
 import { DestinationAutocomplete } from '../destination-autocomplete'
@@ -267,9 +267,9 @@ export function AdminSchedulingCenter({ user }: { user: Account }) {
     const allPassengers: Passenger[] = driverOnly
       ? []
       : [
-          { name: requesterName.trim(), nik: requesterNik.trim(), dept },
-          ...additionalUsers.filter((u) => u.name.trim()),
-        ]
+        { name: requesterName.trim(), nik: requesterNik.trim(), dept },
+        ...additionalUsers.filter((u) => u.name.trim()),
+      ]
 
     const guestLabel = driverOnly
       ? `Hanya Driver (Operasional Logistik)`
@@ -407,13 +407,12 @@ export function AdminSchedulingCenter({ user }: { user: Account }) {
                   return (
                     <div
                       key={trip.id}
-                      className={`p-4 transition rounded-xl m-1 ${
-                        isSpvPending
-                          ? 'bg-amber-500/5 border border-amber-300/40 opacity-80 cursor-not-allowed'
-                          : isSelected
+                      className={`p-4 transition rounded-xl m-1 ${isSpvPending
+                        ? 'bg-amber-500/5 border border-amber-300/40 opacity-80 cursor-not-allowed'
+                        : isSelected
                           ? 'bg-lime-400/20 border-l-4 border-[#a3e635] cursor-pointer'
                           : 'hover:bg-lime-400/10 cursor-pointer'
-                      }`}
+                        }`}
                       onClick={() => {
                         if (isSpvPending) {
                           notify('Pengajuan terkunci! Menunggu E-Sign SPV Departemen (Tahap 1).')
@@ -450,6 +449,12 @@ export function AdminSchedulingCenter({ user }: { user: Account }) {
                             {fmtDate(trip.date)} · Est. Keberangkatan {trip.estDeparture} WIB
                           </span>
                         </p>
+                        {trip.createdAt && (
+                          <p className="flex items-center gap-1.5 text-[10px] text-[#708078]">
+                            <Clock size={11} className="text-[#93a097]" />
+                            <span>Dikirim: {fmtDateTime(trip.createdAt)}</span>
+                          </p>
+                        )}
                       </div>
 
                       {/* Action buttons inside card */}
@@ -495,11 +500,10 @@ export function AdminSchedulingCenter({ user }: { user: Account }) {
                               e.stopPropagation()
                               setSelectedTrip(trip)
                             }}
-                            className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition flex items-center gap-1 ${
-                              isSelected
-                                ? 'bg-[#075b3d] text-white shadow-xs'
-                                : 'bg-white border border-[#b8cfc2] text-[#075b3d] hover:bg-[#eef5f0]'
-                            }`}
+                            className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition flex items-center gap-1 ${isSelected
+                              ? 'bg-[#075b3d] text-white shadow-xs'
+                              : 'bg-white border border-[#b8cfc2] text-[#075b3d] hover:bg-[#eef5f0]'
+                              }`}
                           >
                             <Sparkles size={12} />
                             {isSelected ? 'Terpilih (Drag Grid)' : 'Pilih untuk Jadwal'}
@@ -695,9 +699,8 @@ export function AdminSchedulingCenter({ user }: { user: Account }) {
                     placeholder="Ketik password admin Anda..."
                     autoFocus
                     required
-                    className={`w-full pl-9 pr-10 py-2.5 text-xs rounded-xl border ${
-                      passwordError ? 'border-red-500 ring-1 ring-red-500 bg-red-50/30' : 'border-gray-300 focus:border-[#075b3d]'
-                    } outline-none transition text-gray-900 font-medium`}
+                    className={`w-full pl-9 pr-10 py-2.5 text-xs rounded-xl border ${passwordError ? 'border-red-500 ring-1 ring-red-500 bg-red-50/30' : 'border-gray-300 focus:border-[#075b3d]'
+                      } outline-none transition text-gray-900 font-medium`}
                   />
                   <button
                     type="button"
@@ -1044,11 +1047,10 @@ export function AdminSchedulingCenter({ user }: { user: Account }) {
                       key={cat}
                       type="button"
                       onClick={() => setDirectBookingData({ ...directBookingData, category: cat })}
-                      className={`flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition ${
-                        directBookingData.category === cat
-                          ? 'border-[#a3e635] bg-[#a3e635]/15 text-[#bef264] shadow-xs'
-                          : 'border-white/10 bg-white/[0.02] text-[#8fa99b] hover:border-white/25 hover:text-white'
-                      }`}
+                      className={`flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition ${directBookingData.category === cat
+                        ? 'border-[#a3e635] bg-[#a3e635]/15 text-[#bef264] shadow-xs'
+                        : 'border-white/10 bg-white/[0.02] text-[#8fa99b] hover:border-white/25 hover:text-white'
+                        }`}
                     >
                       <span className={`size-2 rounded-full ${directBookingData.category === cat ? 'bg-[#a3e635]' : 'bg-transparent border border-white/30'}`} />
                       {cat === 'Dinas' ? 'Perjalanan Dinas (Operasional)' : 'Non-Dinas (Keperluan Khusus)'}
@@ -1168,11 +1170,10 @@ export function AdminSchedulingCenter({ user }: { user: Account }) {
               {/* 3. Opsi "Hanya Driver" & Penumpang Tambahan */}
               <div className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
                 <div
-                  className={`rounded-xl border p-3 transition ${
-                    directBookingData.driverOnly
-                      ? 'border-amber-400/40 bg-amber-500/10 text-amber-200 ring-1 ring-amber-400/30'
-                      : 'border-white/10 bg-white/[0.02] text-[#8fa99b]'
-                  }`}
+                  className={`rounded-xl border p-3 transition ${directBookingData.driverOnly
+                    ? 'border-amber-400/40 bg-amber-500/10 text-amber-200 ring-1 ring-amber-400/30'
+                    : 'border-white/10 bg-white/[0.02] text-[#8fa99b]'
+                    }`}
                 >
                   <label className="flex items-start gap-3 cursor-pointer select-none">
                     <input
@@ -1194,11 +1195,10 @@ export function AdminSchedulingCenter({ user }: { user: Account }) {
                           Opsi "Hanya Driver" (Kirim Barang / Dokumen tanpa penumpang)
                         </span>
                         <span
-                          className={`rounded px-1.5 py-0.2 text-[9px] font-black uppercase tracking-wider ${
-                            directBookingData.driverOnly
-                              ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
-                              : 'bg-white/10 text-[#8fa99b]'
-                          }`}
+                          className={`rounded px-1.5 py-0.2 text-[9px] font-black uppercase tracking-wider ${directBookingData.driverOnly
+                            ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
+                            : 'bg-white/10 text-[#8fa99b]'
+                            }`}
                         >
                           {directBookingData.driverOnly ? 'Kupon Makan VOID' : 'Kupon Normal'}
                         </span>

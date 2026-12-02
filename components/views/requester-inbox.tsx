@@ -24,7 +24,7 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import type { Account } from '@/lib/accounts'
-import { useStore, type Trip, fmtDate, fmtTime } from '@/lib/store'
+import { useStore, type Trip, fmtDate, fmtDateTime, fmtTime } from '@/lib/store'
 import { Card, PageHeader, Pill, useToast } from '../ui-bits'
 import { TripEditModal } from '../trip-edit-modal'
 import { TripReportSummaryModal } from '../trip-report-summary-modal'
@@ -178,6 +178,9 @@ export function RequesterInbox({ user }: { user: Account }) {
                         </span>
                         <span className="text-[11px] text-[#93a097]">
                           Diajukan untuk {fmtDate(trip.date)}
+                          {trip.createdAt && (
+                            <span className="ml-2 text-[#8fa99b]">· Dikirim: {fmtDateTime(trip.createdAt)}</span>
+                          )}
                         </span>
                       </div>
                       <h3 className="mt-1.5 text-sm font-bold text-[#10251c]">

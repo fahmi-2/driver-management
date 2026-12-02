@@ -128,6 +128,7 @@ export type Trip = {
   prNumber?: string // Nomor Purchase Request (PR) manual
   prCreatedAt?: string // Tanggal PR dibuat
   prCreatedBy?: string
+  createdAt?: string // ISO timestamp kapan pengajuan dikirimkan
 }
 
 // Status kehadiran murni untuk mencatat kehadiran driver (tidak bercampur dengan lembur)
@@ -234,6 +235,14 @@ export const fmtTime = (iso?: string) => {
 }
 export const fmtDate = (s: string) =>
   new Date(s + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+export const fmtDateTime = (iso?: string) => {
+  if (!iso) return '—'
+  const d = new Date(iso)
+  if (isNaN(d.getTime())) return '—'
+  const datePart = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+  const timePart = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }).replace('.', ':')
+  return `${datePart}, ${timePart} WIB`
+}
 export const fmtDur = (min?: number) => (min == null ? '—' : `${Math.floor(min / 60)}j ${String(min % 60).padStart(2, '0')}m`)
 
 /**
@@ -822,6 +831,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         blockedDefaultPlate: blockedDefault,
         blockedReason: blockedText,
         coupon: params.driverOnly ? 'VOID' : 'NONE',
+        createdAt: new Date().toISOString(),
       }
 
       const { upsertTripToSupabase } = await import('./sync')
