@@ -94,6 +94,18 @@ export function CouponPending({ user }: { user: Account }) {
                     <td className={tdCls}>
                       <div className="font-medium text-white">{t.requesterName}</div>
                       <div className="text-[10px] text-[#8fa99b] font-mono">NIK: {t.requesterNik || '—'} · {t.dept}</div>
+                      {t.passengers && t.passengers.length > 1 && (
+                        <div className="mt-1 space-y-0.5 border-t border-white/10 pt-1">
+                          <span className="text-[10px] font-bold text-[#a3e635] block">
+                            +{t.passengers.length - 1} Penumpang Tambahan ({t.passengers.length} Kupon):
+                          </span>
+                          {t.passengers.slice(1).map((p, idx) => (
+                            <div key={idx} className="text-[10px] text-white/90">
+                              • {p.name} {p.nik ? `(${p.nik})` : ''}
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </td>
                     <td className={tdCls}>
                       <div className="font-medium text-white">{t.destination}</div>
@@ -243,9 +255,24 @@ export function CouponPending({ user }: { user: Account }) {
             </div>
 
             <div className="space-y-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs">
-              <div className="flex justify-between"><span className="text-[#8fa99b]">Nama:</span><span className="font-bold text-white">{selectedTicket.requesterName}</span></div>
+              <div className="flex justify-between"><span className="text-[#8fa99b]">Nama Pemohon:</span><span className="font-bold text-white">{selectedTicket.requesterName}</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">NIK:</span><span className="font-mono font-bold text-white">{selectedTicket.requesterNik || '—'}</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Departemen:</span><span className="text-white font-medium">{selectedTicket.dept}</span></div>
+              {selectedTicket.passengers && selectedTicket.passengers.length > 0 && (
+                <div className="border-t border-white/10 pt-2">
+                  <span className="text-[#a3e635] font-bold block mb-1">
+                    Daftar Penerima Kupon ({selectedTicket.passengers.length} Orang):
+                  </span>
+                  <div className="space-y-1">
+                    {selectedTicket.passengers.map((p, idx) => (
+                      <div key={idx} className="flex justify-between text-[11px] bg-black/25 px-2 py-1 rounded">
+                        <span className="text-white font-medium">{idx + 1}. {p.name}</span>
+                        <span className="text-[#8fa99b] font-mono">{p.nik || '—'} · {p.dept || selectedTicket.dept}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="flex justify-between"><span className="text-[#8fa99b]">Tujuan:</span><span className="font-bold text-[#bef264]">{selectedTicket.destination}</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Jam Berangkat:</span><span className="text-white font-semibold">{fmtTime(selectedTicket.timeGo)} WIB</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Jam Kembali:</span><span className="font-bold text-[#bef264]">{fmtTime(selectedTicket.timeBack)} WIB</span></div>
@@ -299,6 +326,18 @@ export function CouponHistory() {
                     <td className={tdCls}>
                       <div className="font-medium text-white">{t.requesterName}</div>
                       <div className="text-[10px] text-[#8fa99b] font-mono">NIK: {t.requesterNik || '—'}</div>
+                      {t.passengers && t.passengers.length > 1 && (
+                        <div className="mt-1 space-y-0.5 border-t border-white/10 pt-1">
+                          <span className="text-[10px] font-bold text-[#a3e635] block">
+                            +{t.passengers.length - 1} Penumpang ({t.passengers.length} Kupon):
+                          </span>
+                          {t.passengers.slice(1).map((p, idx) => (
+                            <div key={idx} className="text-[10px] text-white/90">
+                              • {p.name} {p.nik ? `(${p.nik})` : ''}
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </td>
                     <td className={tdCls}>{t.destination}</td>
                     <td className={tdCls}>{fmtTime(t.timeGo)} WIB</td>
@@ -344,9 +383,24 @@ export function CouponHistory() {
             </div>
 
             <div className="space-y-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs">
-              <div className="flex justify-between"><span className="text-[#8fa99b]">Nama:</span><span className="font-bold text-white">{selectedTicket.requesterName}</span></div>
+              <div className="flex justify-between"><span className="text-[#8fa99b]">Nama Pemohon:</span><span className="font-bold text-white">{selectedTicket.requesterName}</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">NIK:</span><span className="font-mono font-bold text-white">{selectedTicket.requesterNik || '—'}</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Departemen:</span><span className="text-white font-medium">{selectedTicket.dept}</span></div>
+              {selectedTicket.passengers && selectedTicket.passengers.length > 0 && (
+                <div className="border-t border-white/10 pt-2">
+                  <span className="text-[#a3e635] font-bold block mb-1">
+                    Daftar Penerima Kupon ({selectedTicket.passengers.length} Orang):
+                  </span>
+                  <div className="space-y-1">
+                    {selectedTicket.passengers.map((p, idx) => (
+                      <div key={idx} className="flex justify-between text-[11px] bg-black/25 px-2 py-1 rounded">
+                        <span className="text-white font-medium">{idx + 1}. {p.name}</span>
+                        <span className="text-[#8fa99b] font-mono">{p.nik || '—'} · {p.dept || selectedTicket.dept}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="flex justify-between"><span className="text-[#8fa99b]">Tujuan:</span><span className="font-bold text-[#bef264]">{selectedTicket.destination}</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Jam Berangkat:</span><span className="text-white font-semibold">{fmtTime(selectedTicket.timeGo)} WIB</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Jam Kembali:</span><span className="font-bold text-[#bef264]">{fmtTime(selectedTicket.timeBack)} WIB</span></div>

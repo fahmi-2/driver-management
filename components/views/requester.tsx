@@ -1301,6 +1301,18 @@ export function RequesterCoupons({ user }: { user: Account }) {
                       <td className="px-3.5 py-3.5 whitespace-nowrap">
                         <div className="font-bold text-white">{t.requesterName || t.guest}</div>
                         <div className="text-[10px] text-[#8fa99b] font-mono">NIK: {t.requesterNik || '—'}</div>
+                        {t.passengers && t.passengers.length > 1 && (
+                          <div className="mt-1 space-y-0.5 border-t border-white/10 pt-1">
+                            <span className="text-[10px] font-bold text-[#a3e635] block">
+                              +{t.passengers.length - 1} Penumpang ({t.passengers.length} Kupon):
+                            </span>
+                            {t.passengers.slice(1).map((p, idx) => (
+                              <div key={idx} className="text-[10px] text-white/90">
+                                • {p.name} {p.nik ? `(${p.nik})` : ''}
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </td>
 
                       {/* DRIVER */}
@@ -1434,6 +1446,21 @@ export function RequesterCoupons({ user }: { user: Account }) {
                 <span className="text-[#8fa99b]">Departemen:</span>
                 <span className="font-medium text-white">{selectedTicket.dept}</span>
               </div>
+              {selectedTicket.passengers && selectedTicket.passengers.length > 0 && (
+                <div className="pb-2 border-b border-white/5">
+                  <span className="text-[#a3e635] font-bold block mb-1.5">
+                    Daftar Penerima Kupon ({selectedTicket.passengers.length} Orang):
+                  </span>
+                  <div className="space-y-1">
+                    {selectedTicket.passengers.map((p, idx) => (
+                      <div key={idx} className="flex justify-between text-[11px] bg-black/25 px-2.5 py-1.5 rounded">
+                        <span className="text-white font-semibold">{idx + 1}. {p.name}</span>
+                        <span className="text-[#8fa99b] font-mono">{p.nik || '—'} · {p.dept || selectedTicket.dept}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="flex justify-between items-center pb-2 border-b border-white/5">
                 <span className="text-[#8fa99b]">Tujuan Perjalanan:</span>
                 <span className="font-bold text-[#bef264]">{selectedTicket.destination}</span>
