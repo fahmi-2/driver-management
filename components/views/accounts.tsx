@@ -443,8 +443,8 @@ export function AdminAccounts({ currentUser }: { currentUser: Account }) {
       </div>
 
       {/* Stats Summary Cards */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-        {(['ALL', 'requester', 'approver', 'admin', 'admin_lobby', 'driver', 'security'] as const).map((r) => {
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+        {(['ALL', 'requester', 'approver', 'direktur', 'admin', 'admin_lobby', 'driver', 'security'] as const).map((r) => {
           const count = r === 'ALL' ? accounts.length : accounts.filter((a) => a.role === r).length
           const label = r === 'ALL' ? 'Total Semua' : ROLE_LABEL[r]
           const isSelected = roleFilter === r
@@ -493,6 +493,7 @@ export function AdminAccounts({ currentUser }: { currentUser: Account }) {
               <option value="approver">Approver SSPV (Tahap 1)</option>
               <option value="approver_manager">Approver Manager (Tahap 1)</option>
               <option value="approver_pool">Approver SPV Kendaraan (Tahap 2)</option>
+              <option value="direktur">Direktur (Approver Manager)</option>
               <option value="admin">Super Admin (Pool GA)</option>
               <option value="admin_lobby">Admin Lobby Frontdesk</option>
               <option value="driver">Driver (Sopir)</option>
@@ -940,6 +941,7 @@ export function AdminAccounts({ currentUser }: { currentUser: Account }) {
                         <option value="approver">Approver SSPV (Tahap 1)</option>
                         <option value="approver_manager">Approver Manager (Tahap 1)</option>
                         <option value="approver_pool">Approver SPV Kendaraan (Tahap 2)</option>
+                        <option value="direktur">Direktur (Approver Manager)</option>
                         <option value="admin">Super Admin (Pool GA)</option>
                         <option value="admin_lobby">Admin Lobby Frontdesk</option>
                         <option value="driver">Driver (Sopir)</option>
