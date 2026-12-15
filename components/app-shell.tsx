@@ -40,16 +40,25 @@ const NAV: Record<Role, NavItem[]> = {
   ],
   approver: [
     { id: 'approvals', label: 'Inbox Persetujuan (E-Sign)', icon: Inbox },
+    { id: 'request', label: 'Buat Pengajuan', icon: FileText },
+    { id: 'inbox', label: 'Riwayat Pengajuan', icon: ListChecks },
     { id: 'dashboard', label: 'Dashboard Armada', icon: LayoutDashboard },
     { id: 'guidance', label: 'Panduan / Guidance', icon: Presentation },
   ],
   approver_manager: [
     { id: 'approvals', label: 'Inbox Persetujuan Manager (E-Sign)', icon: Inbox },
+    { id: 'request', label: 'Buat Pengajuan', icon: FileText },
+    { id: 'inbox', label: 'Riwayat Pengajuan', icon: ListChecks },
     { id: 'dashboard', label: 'Dashboard Armada', icon: LayoutDashboard },
     { id: 'guidance', label: 'Panduan / Guidance', icon: Presentation },
   ],
   approver_pool: [
     { id: 'approvals', label: 'Inbox Approval SPV Kendaraan', icon: Inbox },
+    { id: 'dashboard', label: 'Dashboard Armada', icon: LayoutDashboard },
+    { id: 'guidance', label: 'Panduan / Guidance', icon: Presentation },
+  ],
+  direktur: [
+    { id: 'approvals', label: 'Persetujuan Direktur (E-Sign)', icon: Inbox },
     { id: 'dashboard', label: 'Dashboard Armada', icon: LayoutDashboard },
     { id: 'guidance', label: 'Panduan / Guidance', icon: Presentation },
   ],
@@ -118,17 +127,21 @@ const NAV: Record<Role, NavItem[]> = {
 
 function Badge({ role, id, user }: { role: Role; id: string; user?: Account }) {
   const { db } = useStore()
-  if ((role === 'approver' || role === 'approver_manager' || role === 'approver_pool') && id === 'approvals') {
+  if ((role === 'approver' || role === 'approver_manager' || role === 'approver_pool' || role === 'direktur') && id === 'approvals') {
+    const isDirektur = role === 'direktur'
     const isPoolSpv = role === 'approver_pool' || user?.username === 'spv_pool' || user?.dept === 'HR & GA'
     const userEmail = user?.email?.trim().toLowerCase()
     const userName = user?.name?.trim().toUpperCase()
 
     const pending = db.trips.filter((t) => {
+      if (isDirektur) {
+        return t.status === 'WAITING_SPV' && t.approverRole === 'Direktur'
+      }
       const isTargetedApprover = (userEmail && (t.approverEmail?.toLowerCase() === userEmail || t.spvEmail?.toLowerCase() === userEmail)) ||
         (userName && t.spvName && t.spvName.toUpperCase().includes(userName))
 
       if (isPoolSpv) return t.status === 'WAITING_POOL_SPV' || t.status === 'WAITING_SPV'
-      return t.status === 'WAITING_SPV' && (t.dept === user?.dept || isTargetedApprover)
+      return t.status === 'WAITING_SPV' && t.approverRole !== 'Direktur' && (t.dept === user?.dept || isTargetedApprover)
     }).length
     return pending ? <span className="rounded-md bg-amber-500 px-1.5 py-0.5 text-[9px] font-bold text-black">{pending}</span> : null
   }

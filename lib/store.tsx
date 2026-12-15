@@ -80,7 +80,7 @@ export type Trip = {
   dept: string
   section?: string
   golongan?: number // Golongan karyawan pemohon utama (1, 2, 3, 4)
-  approverRole?: 'SSPV' | 'Manager' // Ditentukan otomatis berdasarkan golongan
+  approverRole?: 'SSPV' | 'Manager' | 'Direktur' // Ditentukan otomatis berdasarkan golongan
   approverEmail?: string // Email penerima notifikasi persetujuan (Manager/SSPV)
   category: Category
   guest: string
@@ -452,7 +452,7 @@ type NewTrip = Pick<Trip, 'category' | 'guest' | 'destination' | 'purpose' | 'es
   requesterNik?: string
   section?: string
   golongan?: number
-  approverRole?: 'SSPV' | 'Manager'
+  approverRole?: 'SSPV' | 'Manager' | 'Direktur'
   spvName?: string
   spvEmail?: string
   approverEmail?: string
@@ -488,7 +488,7 @@ type DirectBookingParams = {
   dept: string
   section?: string
   golongan?: number
-  approverRole?: 'SSPV' | 'Manager'
+  approverRole?: 'SSPV' | 'Manager' | 'Direktur'
   adminNote: string
   category?: Category
   requesterName?: string

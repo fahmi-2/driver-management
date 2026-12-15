@@ -83,7 +83,7 @@ export function TripEditModal({ trip, isOpen, onClose, onSuccess }: TripEditModa
     const appr = getApproverByGolongan(d, s, g)
     setApproverName(trip.spvName || appr.name)
     setApproverEmail(trip.approverEmail || trip.spvEmail || appr.email)
-    setApproverRole(trip.approverRole || appr.approverRole)
+    setApproverRole(trip.approverRole === 'Direktur' ? 'Manager' : (trip.approverRole || appr.approverRole))
 
     setRequesterName(trip.requesterName || '')
     setRequesterNik(trip.requesterNik || '')

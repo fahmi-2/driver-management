@@ -1,4 +1,4 @@
-export type Role = 'requester' | 'approver' | 'approver_manager' | 'approver_pool' | 'admin' | 'admin_lobby' | 'driver' | 'security' | 'coupon'
+export type Role = 'requester' | 'approver' | 'approver_manager' | 'approver_pool' | 'direktur' | 'admin' | 'admin_lobby' | 'driver' | 'security' | 'coupon'
 
 // Golongan karyawan (1, 2, 3 → SSPV Section, 4 → Manager Departemen)
 export type Golongan = 1 | 2 | 3 | 4
@@ -1286,9 +1286,10 @@ export const ACCOUNTS: Account[] = [
   { username: 'karyadi', password: 'drv123', name: 'KARYADI', role: 'driver', driverId: 'DRV-007', title: 'Driver Avanza L 1910 DAS' },
   { username: 'indra', password: 'drv123', name: 'INDRA', role: 'driver', driverId: 'DRV-008', title: 'Driver Avanza W 1459 NE' },
 
-  // 8. Security & Kupon
+  // 8. Security, Kupon & Direktur
   { username: 'security', password: 'security123', name: 'Pak Slamet', role: 'security', title: 'Security Gerbang' },
   { username: 'kupon', password: 'kupon123', name: 'Siska Wulandari', role: 'coupon', title: 'Admin Kupon' },
+  { username: 'direktur', password: 'dir123', name: 'Direktur PT. JAI', role: 'direktur', title: 'Direktur Operasional' },
 ]
 
 export const ROLE_LABEL: Record<Role, string> = {
@@ -1296,6 +1297,7 @@ export const ROLE_LABEL: Record<Role, string> = {
   approver: 'Approver SSPV (Tahap 1)',
   approver_manager: 'Approver Manager (Tahap 1)',
   approver_pool: 'Approver SPV Kendaraan (Tahap 2)',
+  direktur: 'Direktur (Approver Manager)',
   admin: 'Super Admin (Pool GA)',
   admin_lobby: 'Admin Lobby Frontdesk',
   driver: 'Driver (Sopir)',

@@ -282,6 +282,7 @@ export function RequesterForm({ user }: { user: Account }) {
         return
       }
 
+      const isManagerSubmitter = user.role === 'approver' || user.role === 'approver_manager'
       const res = await createTrip({
         date: f.date || today,
         category: f.category,
@@ -290,10 +291,10 @@ export function RequesterForm({ user }: { user: Account }) {
         dept: f.dept,
         section: f.section,
         golongan: f.golongan,
-        approverRole: f.approverRole,
-        spvName: f.approvedBy || `Approver (${f.dept})`,
-        spvEmail: f.approverEmail,
-        approverEmail: f.approverEmail,
+        approverRole: isManagerSubmitter ? 'Direktur' : f.approverRole,
+        spvName: isManagerSubmitter ? 'Direktur PT. JAI' : (f.approvedBy || `Approver (${f.dept})`),
+        spvEmail: isManagerSubmitter ? '' : f.approverEmail,
+        approverEmail: isManagerSubmitter ? '' : f.approverEmail,
         passengers: allPassengers,
         driverOnly: f.driverOnly,
         origin: f.origin || 'PT. JAI',

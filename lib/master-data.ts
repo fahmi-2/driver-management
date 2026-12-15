@@ -39,6 +39,7 @@ export function getInitialRoles(): MasterRole[] {
     'approver',
     'approver_manager',
     'approver_pool',
+    'direktur',
     'admin',
     'admin_lobby',
     'driver',

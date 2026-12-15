@@ -49,7 +49,8 @@ export function ApproverInbox({ user }: { user: Account }) {
   } | null>(null)
   const [note, setNote] = useState('')
 
-  // Cek apakah user adalah SPV Kendaraan (Pool GA / HR & GA)
+  // Cek apakah user adalah Direktur atau SPV Kendaraan (Pool GA / HR & GA)
+  const isDirektur = user.role === 'direktur'
   const isPoolSpv = user.role === 'approver_pool' || user.username === 'spv_pool' || user.dept === 'HR & GA'
 
   // Filter trips sesuai hak akses Approver:
@@ -75,18 +76,24 @@ export function ApproverInbox({ user }: { user: Account }) {
       const isTargetedApprover = (userEmail && (t.approverEmail?.toLowerCase() === userEmail || t.spvEmail?.toLowerCase() === userEmail)) ||
         (userName && t.spvName && t.spvName.toUpperCase().includes(userName))
 
+      if (isDirektur) {
+        return t.status === 'WAITING_SPV' && t.approverRole === 'Direktur'
+      }
       if (isPoolSpv) {
         return t.status === 'WAITING_POOL_SPV' || t.status === 'WAITING_SPV'
       }
       return (
-        (t.status === 'WAITING_SPV' && (t.dept === user.dept || isTargetedApprover)) ||
+        (t.status === 'WAITING_SPV' && t.approverRole !== 'Direktur' && (t.dept === user.dept || isTargetedApprover)) ||
         (t.status === 'WAITING_POOL_SPV' && !t.poolSpvAt && (t.dept === user.dept || isTargetedApprover))
       )
     })
-  }, [uniqueAllTrips, isPoolSpv, user])
+  }, [uniqueAllTrips, isDirektur, isPoolSpv, user])
 
   const historyTrips = useMemo(() => {
     return uniqueAllTrips.filter((t) => {
+      if (isDirektur) {
+        return t.status !== 'WAITING_SPV' && t.approverRole === 'Direktur'
+      }
       const userEmail = user.email?.trim().toLowerCase()
       const userName = user.name?.trim().toUpperCase()
       const isTargetedApprover = (userEmail && (t.approverEmail?.toLowerCase() === userEmail || t.spvEmail?.toLowerCase() === userEmail)) ||

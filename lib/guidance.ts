@@ -363,6 +363,29 @@ export const DEFAULT_GUIDANCES: Record<Role, RoleGuidance> = {
       },
     ],
   },
+  direktur: {
+    role: 'direktur',
+    title: 'Panduan Persetujuan Direktur',
+    description: 'Panduan bagi Direktur untuk memvalidasi pengajuan kendaraan operasional dari Manager Departemen.',
+    autoPlayInterval: 6,
+    slides: [
+      {
+        id: 'dir-1',
+        title: 'Meninjau Pengajuan Manager',
+        subtitle: 'Validasi E-Sign Khusus Direktur',
+        badge: 'SLIDE 1 · APPROVAL DIREKTUR',
+        accentColor: '#10b981',
+        illustrationType: 'check',
+        uiContextType: 'approver_inbox',
+        content: 'Setiap pengajuan yang dibuat oleh Manager/Approver Departemen akan masuk ke antrean Persetujuan Direktur.',
+        points: [
+          'Tinjau tujuan, jadwal keberangkatan, dan keperluan dinas Manager.',
+          'Klik Approve untuk menyetujui atau Reject beserta alasan penolakan.',
+          'Pengajuan yang disetujui otomatis diteruskan ke penjadwalan Pool GA.',
+        ],
+      },
+    ],
+  },
   driver: {
     role: 'driver',
     title: 'Panduan Tugas Supir Operasional (Driver)',
