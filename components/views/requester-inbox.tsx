@@ -43,11 +43,11 @@ export function RequesterInbox({ user }: { user: Account }) {
   const [detailTrip, setDetailTrip] = useState<Trip | null>(null)
   const [summaryTrip, setSummaryTrip] = useState<Trip | null>(null)
 
-  // Requester trips
+  // Requester trips (urutkan dari yang terbaru / newest first)
   const myTrips = db.trips
     .filter((t) => t.requesterUser === user.username)
     .slice()
-    .reverse()
+    .sort((a, b) => (b.createdAt || b.date).localeCompare(a.createdAt || a.date))
 
   const filteredTrips = myTrips.filter((t) => {
     const isApproved = t.status === 'READY' || t.status === 'ON_TRIP' || t.status === 'DONE'

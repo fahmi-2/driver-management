@@ -274,6 +274,7 @@ export function CouponPending({ user }: { user: Account }) {
                 </div>
               )}
               <div className="flex justify-between"><span className="text-[#8fa99b]">Tujuan:</span><span className="font-bold text-[#bef264]">{selectedTicket.destination}</span></div>
+              <div className="flex justify-between"><span className="text-[#8fa99b]">Tanggal Keberangkatan:</span><span className="text-white font-semibold">{fmtDate(selectedTicket.date)}</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Jam Berangkat:</span><span className="text-white font-semibold">{fmtTime(selectedTicket.timeGo)} WIB</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Jam Kembali:</span><span className="font-bold text-[#bef264]">{fmtTime(selectedTicket.timeBack)} WIB</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Driver:</span><span className="text-white font-medium">{dn(selectedTicket.driverId)} ({selectedTicket.plate ?? '—'})</span></div>
@@ -402,6 +403,7 @@ export function CouponHistory() {
                 </div>
               )}
               <div className="flex justify-between"><span className="text-[#8fa99b]">Tujuan:</span><span className="font-bold text-[#bef264]">{selectedTicket.destination}</span></div>
+              <div className="flex justify-between"><span className="text-[#8fa99b]">Tanggal Keberangkatan:</span><span className="text-white font-semibold">{fmtDate(selectedTicket.date)}</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Jam Berangkat:</span><span className="text-white font-semibold">{fmtTime(selectedTicket.timeGo)} WIB</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Jam Kembali:</span><span className="font-bold text-[#bef264]">{fmtTime(selectedTicket.timeBack)} WIB</span></div>
               <div className="flex justify-between"><span className="text-[#8fa99b]">Driver:</span><span className="text-white font-medium">{dn(selectedTicket.driverId)} ({selectedTicket.plate ?? '—'})</span></div>

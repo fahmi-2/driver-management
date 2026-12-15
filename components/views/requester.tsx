@@ -1466,6 +1466,10 @@ export function RequesterCoupons({ user }: { user: Account }) {
                 <span className="font-bold text-[#bef264]">{selectedTicket.destination}</span>
               </div>
               <div className="flex justify-between items-center pb-2 border-b border-white/5">
+                <span className="text-[#8fa99b]">Tanggal Keberangkatan:</span>
+                <span className="font-semibold text-white">{fmtDate(selectedTicket.date)}</span>
+              </div>
+              <div className="flex justify-between items-center pb-2 border-b border-white/5">
                 <span className="text-[#8fa99b]">Jam Berangkat (Aktual):</span>
                 <span className="font-semibold text-white">{fmtTime(selectedTicket.timeGo)} WIB</span>
               </div>
